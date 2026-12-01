@@ -91,6 +91,17 @@ test.describe('Header social links', () => {
   });
 });
 
+test.describe('Footer credit', () => {
+  test('footer credits Codexium with a link', async ({ page }) => {
+    await page.goto('/');
+    const credit = page.getByTestId('footer-credit');
+    await expect(credit).toContainText('Website built by Codexium');
+    const link = credit.getByRole('link', { name: 'Codexium' });
+    await expect(link).toHaveAttribute('href', 'https://www.codexium.ai');
+    await expect(link).toHaveAttribute('target', '_blank');
+  });
+});
+
 test.describe('Logo', () => {
   test('header and footer show the CMG logo image', async ({ page }) => {
     await page.goto('/');

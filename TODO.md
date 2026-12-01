@@ -29,6 +29,8 @@
 
 ## Completed
 
+- [x] "Website built by Codexium" credit in the footer — completed 2026-11-30
+
 - [x] Facebook and Instagram icons in the sticky header on every page — completed 2026-11-30
 
 - [x] Footer and JSON-LD link the new Facebook page and the Instagram profile — completed 2026-11-30

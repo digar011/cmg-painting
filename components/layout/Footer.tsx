@@ -74,9 +74,20 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-2 border-t border-cmg-ink/15 pt-6 text-sm text-cmg-gray sm:flex-row">
+        <div className="mt-12 flex flex-col gap-2 border-t border-cmg-ink/15 pt-6 text-sm text-cmg-gray lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; {new Date().getFullYear()} CMG Painting and Design LLC</p>
           <p>Serving Morris, Essex, Union and Sussex counties, NJ</p>
+          <p data-testid="footer-credit">
+            Website built by{' '}
+            <a
+              href="https://www.codexium.ai"
+              target="_blank"
+              rel="noopener"
+              className="link-draw inline-flex min-h-[44px] items-center font-medium text-cmg-ink lg:min-h-0"
+            >
+              Codexium
+            </a>
+          </p>
         </div>
       </div>
     </footer>
