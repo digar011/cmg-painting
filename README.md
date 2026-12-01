@@ -175,7 +175,8 @@ Production (Vercel) currently sets `NEXT_PUBLIC_SITE_URL`, `SMTP_*` and `CONTACT
 - **Phone**: (973) 462-7310
 - **Email**: CMGpaintinganddesign@hotmail.com
 - **Location**: Randolph, NJ (city and state only; never publish a street address or ZIP)
-- **Facebook**: https://www.facebook.com/CMGPaintinganddesign/
+- **Facebook**: https://www.facebook.com/profile.php?id=61597002894125
+- **Instagram**: https://www.instagram.com/cmgpaintinganddesign/
 - **Service Areas**: Morris, Essex, Union, Sussex Counties (NJ)
 
 ## Services

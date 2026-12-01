@@ -13,10 +13,9 @@ export const SITE_CONFIG = {
   },
   counties: ['Morris County', 'Essex County', 'Union County', 'Sussex County'],
   // Footer icons and JSON-LD `sameAs` render only the profiles that are set.
-  // Instagram: paste the profile URL here once the page is live.
   social: {
-    facebook: 'https://www.facebook.com/CMGPaintinganddesign/',
-    instagram: '',
+    facebook: 'https://www.facebook.com/profile.php?id=61597002894125',
+    instagram: 'https://www.instagram.com/cmgpaintinganddesign/',
   },
 } as const;
 

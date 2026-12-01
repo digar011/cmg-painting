@@ -65,7 +65,7 @@ Applied globally in `app/layout.tsx` (values come from `SITE_CONFIG` in `lib/con
     { "@type": "AdministrativeArea", "name": "Union County" },
     { "@type": "AdministrativeArea", "name": "Sussex County" }
   ],
-  "sameAs": ["https://www.facebook.com/CMGPaintinganddesign/"]
+  "sameAs": ["https://www.facebook.com/profile.php?id=61597002894125", "https://www.instagram.com/cmgpaintinganddesign/"]
 }
 ```
 
