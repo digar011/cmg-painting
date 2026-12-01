@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- **Footer credit.** The bottom row now reads "Website built by Codexium", linking to https://www.codexium.ai (new tab). **Why:** owner request. **Outcome:** credit on every page; bottom row stacks below 1024px.
 - **Facebook and Instagram icons in the header.** **Why:** the owner wants the profiles always visible. **Outcome:** both icons sit in the sticky top bar on every page and screen size (new `components/ui/SocialLinks.tsx`, shared with the footer). To fit phones and tablets the logo no longer shrinks, the CTA reads "Free estimate" below 1024px and "Estimate" below 380px, and the nav links are slightly tighter below 1024px.
 - **Footer social links point to the live pages.** Facebook now links to https://www.facebook.com/profile.php?id=61597002894125 and Instagram to https://www.instagram.com/cmgpaintinganddesign/. **Why:** the owner created both pages. **Outcome:** both icons show in the footer (new tab, labelled), and JSON-LD `sameAs` lists both profiles.
 

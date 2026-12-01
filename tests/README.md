@@ -123,6 +123,7 @@ All tests use `data-testid` attributes for reliable selection:
 - `hero-cta-secondary` - Hero view work button
 - `cta-primary` - Main CTA button
 - `header-cta` - Header CTA button
+- `footer-credit` - "Website built by Codexium" line
 - `header-social`, `header-social-facebook`, `header-social-instagram` - Header social icons
 - `services-cta` - Services page CTA
 - `gallery-cta` - Gallery page CTA
