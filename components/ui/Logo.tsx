@@ -16,7 +16,7 @@ interface LogoProps {
  */
 export const LOGO_SRC = '/images/brand/cmg-logo.png';
 
-const HEIGHT = { header: 'h-[52px]', footer: 'h-20' } as const;
+const HEIGHT = { header: 'h-9 min-[380px]:h-10 sm:h-[52px]', footer: 'h-20' } as const;
 
 export default function Logo({ size = 'header', clickable = true, priority = false, className = '' }: LogoProps) {
   const img = (
