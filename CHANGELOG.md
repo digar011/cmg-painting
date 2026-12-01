@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- **Footer social links point to the live pages.** Facebook now links to https://www.facebook.com/profile.php?id=61597002894125 and Instagram to https://www.instagram.com/cmgpaintinganddesign/. **Why:** the owner created both pages. **Outcome:** both icons show in the footer (new tab, labelled), and JSON-LD `sameAs` lists both profiles.
 
 - **Real CMG logo on the site** (owner request, 2026-11-21). **Why:** the owner supplied the final logo file (`CMG Logo.zip`: "CMG - Logo Final" JPG + EPS); the site was showing a typed wordmark. **Outcome:** the logo, with its white background removed (`public/images/brand/cmg-logo.png`), now shows in the header and footer; JSON-LD has a `logo`; the link-preview image (`og-image.jpg`) and favicons were rebuilt from the final logo. Facebook needs a re-scrape in the Sharing Debugger to pick up the new preview.
 - **Crew photos taken off the site** (owner request, 2026-11-21). **Why:** the owner wants no photos of the crew for now. **Outcome:** the home page "How a CMG job runs" band now shows the finished red porch steps; the Powerwashing hero and services row use the stained-deck photo; the Powerwashing closing band uses the porch-floor photo; "Deck Powerwashing" was removed from the gallery (20 projects). The two image files stay in the repo, unused.

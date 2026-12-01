@@ -34,9 +34,17 @@ test.describe('Footer social links', () => {
   test('Facebook link opens the CMG page in a new tab', async ({ page }) => {
     await page.goto('/');
     const fb = page.getByTestId('footer-social-facebook');
-    await expect(fb).toHaveAttribute('href', 'https://www.facebook.com/CMGPaintinganddesign/');
+    await expect(fb).toHaveAttribute('href', 'https://www.facebook.com/profile.php?id=61597002894125');
     await expect(fb).toHaveAttribute('target', '_blank');
     await expect(fb).toHaveAttribute('rel', /noopener/);
+  });
+
+  test('Instagram link opens the CMG profile in a new tab', async ({ page }) => {
+    await page.goto('/');
+    const ig = page.getByTestId('footer-social-instagram');
+    await expect(ig).toHaveAttribute('href', 'https://www.instagram.com/cmgpaintinganddesign/');
+    await expect(ig).toHaveAttribute('target', '_blank');
+    await expect(ig).toHaveAttribute('rel', /noopener/);
   });
 
   test('every social link has an accessible name and a real URL', async ({ page }) => {

@@ -6,7 +6,6 @@
 - [ ] Launch Meta (Facebook/Instagram) lead ads -- blocked on ad budget and ad account; plan and creatives are in the owner's local `cmg/marketing/meta-ads` folder
 - [ ] Collect customer reviews and add a testimonials/reviews section (real, attributable reviews only)
 - [ ] Set up Sanity CMS in production (project ID/dataset in Vercel) and load gallery content, or remove the integration
-- [ ] Add the Instagram URL to `SITE_CONFIG.social.instagram` once the page is live (footer + JSON-LD pick it up)
 - [ ] Owner: confirm the 2026-11-21 test quote request (subject "New quote request: Other — TEST - Codexium launch check") arrived in the contact inbox (check Junk)
 - [ ] Reconcile Contact page service-area towns with the documented `SERVICE_TOWNS` list (confirm with owner)
 - [ ] Owner: confirm insurance coverage. The "Fully Insured" claim was removed from home and footer; it can be restored once confirmed.
@@ -29,6 +28,8 @@
 (No tasks currently in progress.)
 
 ## Completed
+
+- [x] Footer and JSON-LD link the new Facebook page and the Instagram profile — completed 2026-11-30
 
 - [x] 2026-11-21 -- Site redesign (PR feature/site-redesign): new design system, rebuilt home page, shared PageHero/CTA, CSS-only responsive header. 421/421 tests on production build.
 
