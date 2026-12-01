@@ -29,6 +29,8 @@
 
 ## Completed
 
+- [x] Facebook and Instagram icons in the sticky header on every page — completed 2026-11-30
+
 - [x] Footer and JSON-LD link the new Facebook page and the Instagram profile — completed 2026-11-30
 
 - [x] 2026-11-21 -- Site redesign (PR feature/site-redesign): new design system, rebuilt home page, shared PageHero/CTA, CSS-only responsive header. 421/421 tests on production build.

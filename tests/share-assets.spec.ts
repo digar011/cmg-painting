@@ -59,6 +59,38 @@ test.describe('Footer social links', () => {
   });
 });
 
+test.describe('Header social links', () => {
+  test('header shows Facebook and Instagram on every page', async ({ page }) => {
+    for (const path of ['/', '/services', '/gallery', '/about', '/contact']) {
+      await page.goto(path);
+      const fb = page.getByTestId('header-social-facebook');
+      const ig = page.getByTestId('header-social-instagram');
+      await expect(fb).toBeVisible();
+      await expect(ig).toBeVisible();
+      await expect(fb).toHaveAttribute('href', 'https://www.facebook.com/profile.php?id=61597002894125');
+      await expect(ig).toHaveAttribute('href', 'https://www.instagram.com/cmgpaintinganddesign/');
+      await expect(fb).toHaveAttribute('target', '_blank');
+      await expect(ig).toHaveAttribute('aria-label', 'CMG Painting and Design on Instagram');
+    }
+  });
+
+  test('header icons stay visible after scrolling', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.getByTestId('header-social-facebook')).toBeInViewport();
+    await expect(page.getByTestId('header-social-instagram')).toBeInViewport();
+  });
+
+  test('header fits a 320px screen without squeezing the logo', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/');
+    await expect(page.getByTestId('header-social-instagram')).toBeVisible();
+    const logo = await page.getByTestId('site-logo').getByRole('img').boundingBox();
+    expect(logo!.width / logo!.height).toBeGreaterThan(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  });
+});
+
 test.describe('Logo', () => {
   test('header and footer show the CMG logo image', async ({ page }) => {
     await page.goto('/');

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '../ui/Logo';
+import SocialLinks from '../ui/SocialLinks';
 import { SERVICES, SITE_CONFIG } from '@/lib/constants';
 import { PRIMARY_ACTION } from '@/lib/copy';
 
@@ -70,7 +71,7 @@ export default function Header() {
       >
         <nav className="wrap" data-testid="primary-nav" aria-label="Main">
           <div className="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
-            <div data-testid="site-logo">
+            <div data-testid="site-logo" className="shrink-0">
               <Logo priority />
             </div>
 
@@ -89,7 +90,7 @@ export default function Header() {
                       href={item.href}
                       data-testid="nav-link-services"
                       aria-current={isActive(item.href) ? 'page' : undefined}
-                      className={`rounded-full py-2.5 pl-4 pr-1 text-[15px] font-medium transition-colors hover:text-cmg-royal ${
+                      className={`rounded-full py-2.5 pl-3 pr-1 text-[15px] lg:pl-4 font-medium transition-colors hover:text-cmg-royal ${
                         isActive(item.href) ? 'text-cmg-royal' : 'text-cmg-ink'
                       }`}
                     >
@@ -147,7 +148,7 @@ export default function Header() {
                       href={item.href}
                       data-testid={`nav-link-${item.name.toLowerCase()}`}
                       aria-current={isActive(item.href) ? 'page' : undefined}
-                      className={`block rounded-full px-4 py-2.5 text-[15px] font-medium transition-colors hover:text-cmg-royal ${
+                      className={`block rounded-full px-3 py-2.5 text-[15px] lg:px-4 font-medium transition-colors hover:text-cmg-royal ${
                         isActive(item.href) ? 'text-cmg-royal' : 'text-cmg-ink'
                       }`}
                     >
@@ -158,21 +159,23 @@ export default function Header() {
               )}
             </ul>
 
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+              <SocialLinks variant="header" />
               <a
                 href={`tel:${SITE_CONFIG.phone.replace(/\D/g, '')}`}
                 className="hidden whitespace-nowrap px-3 text-[15px] font-medium text-cmg-ink hover:text-cmg-royal lg:block"
               >
                 {SITE_CONFIG.phone}
               </a>
-              <Link href="/contact" data-testid="header-cta" className="btn btn-primary min-h-[44px] whitespace-nowrap px-4 text-[15px] sm:px-5">
-                <span className="hidden sm:inline">{PRIMARY_ACTION}</span>
-                <span className="sm:hidden">Free estimate</span>
+              <Link href="/contact" data-testid="header-cta" className="btn btn-primary min-h-[44px] whitespace-nowrap px-3 text-[15px] min-[380px]:px-4 sm:px-5">
+                <span className="hidden lg:inline">{PRIMARY_ACTION}</span>
+                <span className="hidden min-[380px]:inline lg:hidden">Free estimate</span>
+                <span className="min-[380px]:hidden">Estimate</span>
               </Link>
               <button
                 type="button"
                 data-testid="mobile-menu-toggle"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-cmg-ink md:hidden"
+                className="flex h-11 w-10 items-center justify-center rounded-full text-cmg-ink md:hidden"
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
