@@ -4,15 +4,14 @@ import "./globals.css";
 import BackToTop from "@/components/ui/BackToTop";
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from "@/lib/constants";
-import Script from "next/script";
 import ContactClickTracker from '@/components/analytics/ContactClickTracker';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 
 const display = Red_Hat_Display({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
 const text = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-text", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
 // GA4 loads only when a Measurement ID is configured (see .env.example).
-const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -143,20 +142,7 @@ export default function RootLayout({
         {children}
         <BackToTop />
         <ContactClickTracker />
-        {gaId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaId}');`}
-            </Script>
-          </>
-        )}
+        <GoogleAnalytics />
       </body>
     </html>
   );

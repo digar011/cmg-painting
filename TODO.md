@@ -12,7 +12,7 @@
 - [ ] Owner: supply higher-resolution project photos (most are older phone shots). No crew/people photos for now (owner, 2026-11-21)
 - [ ] Old logo file prints 973-462-7532; confirmed business number is (973) 462-7310. Check printed materials
 - [ ] Verify service-page feature lists (cabinet refinishing, color consultation, fence painting, faux finishes) against CMG records
-- [ ] Set up Google Analytics integration
+- [x] Set up Google Analytics integration — completed 2026-12-10 (GA4 G-CLJBR7VW63, see docs/ANALYTICS.md)
 - [ ] Set up Google Business Profile and link to website (city/state only, service-area business)
 - [ ] Verify site ownership in Google Search Console and submit sitemap
 - [ ] Implement rate limiting on the `/api/contact` endpoint
@@ -26,7 +26,8 @@
 ### From the 2026-12 SEO audit (see SEO-AUDIT.md)
 
 - [ ] **Critical:** upgrade `next` (14.2.16 has a published advisory) and the other packages flagged by `npm audit`. Needs approval (major versions).
-- [ ] Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel; mark `generate_lead` and `click_phone` as key events in GA4.
+- [x] Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel (Production + Preview) — done 2026-12-10.
+- [ ] In GA4: mark `generate_lead` and `click_phone` as key events; keep Enhanced Measurement history page views on.
 - [ ] Vercel Domains: apex primary, `www` redirects to apex. Verify Search Console + Bing and submit the sitemap.
 - [ ] Expand the 4 service pages to 600–900 words with owner-supplied details and a visible FAQ.
 - [ ] Owner to confirm whether cabinet painting, drywall repair and commercial painting are separate services; add pages only for confirmed ones.
@@ -37,7 +38,7 @@
 
 ## Completed
 
-- [x] SEO / performance / production-readiness audit — completed 2026-12-10. One canonical host (www → apex), canonicals and share tags on every page, server-rendered JSON-LD with breadcrumbs, rewritten titles and descriptions, image proxy locked down, and GA4 lead/click tracking (off until a Measurement ID is set). 457 tests pass. Open items are in `SEO-AUDIT.md` §5–§6 and below.
+- [x] SEO / performance / production-readiness audit — completed 2026-12-10. One canonical host (www → apex), canonicals and share tags on every page, server-rendered JSON-LD with breadcrumbs, rewritten titles and descriptions, image proxy locked down, and GA4 lead/click tracking (off until a Measurement ID is set). 465 tests pass. Open items are in `SEO-AUDIT.md` §5–§6 and below.
 
 - [x] "Website built by Codexium" credit in the footer — completed 2026-11-30
 

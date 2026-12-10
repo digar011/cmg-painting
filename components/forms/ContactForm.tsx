@@ -117,7 +117,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form" noValidate>
+    <form method="post" onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form" noValidate>
       {/* General error message */}
       {errors.general && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3" data-testid="form-error">

@@ -17,8 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Heading order** on gallery and contact (hidden H2 section headings), sitemap `lastModified` removed, and the footer credit now links straight to `codexium.ai`.
 
 ### Added
-- **Conversion tracking, off by default.** GA4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. It then sends `generate_lead` on a successful form submit and `click_phone` / `click_email` on contact links. No personal data is sent. **Why:** the site had no analytics, so leads could not be measured. **Outcome:** turns on as soon as the env var is added in Vercel.
-- `tests/seo.spec.ts`: 11 regression tests (canonical, one H1, server-rendered JSON-LD, title length, no doubled brand, www redirect). Full suite: 457 passed.
+- **Google Analytics 4 (`G-CLJBR7VW63`).** The ID is set in Vercel (Production + Preview) and read from `NEXT_PUBLIC_GA_MEASUREMENT_ID`; GA stays off when it is missing or invalid. One tag, with client-side navigations counted once. Adds `cta_click` on links to `/contact`. Google signals and ad personalization are off. The contact form now uses `method="post"` and query strings carrying form fields are stripped, so form values can never reach GA through the URL. The privacy policy discloses GA (updated 2026-12-10). Verified on a production build with the real ID (hits intercepted). Docs: `docs/ANALYTICS.md`; tests: `tests/analytics.spec.ts`.
+- **Conversion tracking.** GA4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. It then sends `generate_lead` on a successful form submit and `click_phone` / `click_email` on contact links. No personal data is sent. **Why:** the site had no analytics, so leads could not be measured. **Outcome:** turns on as soon as the env var is added in Vercel.
+- `tests/seo.spec.ts`: 11 regression tests (canonical, one H1, server-rendered JSON-LD, title length, no doubled brand, www redirect). Full suite: 465 passed.
 
 ### Changed
 - **Footer credit.** The bottom row now reads "Website built by Codexium", linking to https://www.codexium.ai (new tab). **Why:** owner request. **Outcome:** credit on every page; bottom row stacks below 1024px.

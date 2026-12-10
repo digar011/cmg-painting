@@ -26,7 +26,7 @@ The site was already fast and accessible: Lighthouse scored 99–100 in every ca
 - **Open image proxy (Medium, security).** The image optimizer accepted images from any host on the internet.
 - **No analytics or conversion tracking at all (High, business).**
 
-All of these are fixed on the branch, except analytics, which is wired up but needs a GA4 Measurement ID before it does anything.
+All of these are fixed on the branch. GA4 (`G-CLJBR7VW63`) is implemented and its ID is set in Vercel. It starts collecting once this branch is deployed.
 
 **Critical item outside SEO:** `npm audit` reports a critical advisory for `next@14.2.16`, plus high/critical advisories in Sanity tooling, `nodemailer` and others. The fixes need major-version upgrades, which I didn't do without approval. See §10.
 
@@ -72,7 +72,7 @@ Field data (CrUX, real visitors) is not available for this domain: traffic is be
 | 9 | Low | No breadcrumbs in search results | `BreadcrumbList` JSON-LD on the 4 service pages; `areaServed` typed as `AdministrativeArea` and `serviceType` added | `lib/seo.ts`, `app/services/*/page.tsx` |
 | 10 | Low | Sitemap `lastModified` = request time | Removed (an always-new date is ignored by Google); privacy priority lowered | `app/sitemap.ts` |
 | 11 | Low | Footer credit linked to `www.codexium.ai` (redirect hop) | Links straight to `https://codexium.ai` | `components/layout/Footer.tsx` |
-| 12 | High (business) | No analytics or conversion events | GA4 loader that turns on only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. Adds a `generate_lead` event on successful form submit and `click_phone` / `click_email` events for `tel:` and `mailto:` clicks. No personal data is sent. | `app/layout.tsx`, `lib/analytics.ts` (new), `components/analytics/ContactClickTracker.tsx` (new), `components/forms/ContactForm.tsx`, `.env.local.example` |
+| 12 | High (business) | No analytics or conversion events | GA4 (`G-CLJBR7VW63`, set in Vercel Production + Preview) via `components/analytics/GoogleAnalytics.tsx`, off when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is missing. Client-side navigations are counted once (Enhanced Measurement), with no duplicate tag. Adds `cta_click` on "Request a free estimate" links. The form now uses `method="post"`, and query strings carrying form fields are stripped before GA reads the URL. The privacy policy now discloses GA. Full details in `docs/ANALYTICS.md`. Adds a `generate_lead` event on successful form submit and `click_phone` / `click_email` events for `tel:` and `mailto:` clicks. No personal data is sent. | `app/layout.tsx`, `lib/analytics.ts` (new), `components/analytics/ContactClickTracker.tsx` (new), `components/forms/ContactForm.tsx`, `.env.local.example` |
 
 ### New page titles
 
@@ -103,7 +103,7 @@ There's no street address or ZIP anywhere: in markup, schema or copy. Locality i
 | `tsc --noEmit` | ✅ 0 errors |
 | `next lint` | ✅ 0 warnings, 0 errors |
 | `next build` | ✅ all 13 routes statically generated |
-| Playwright (chromium + mobile projects) | ✅ **457 passed**, 0 failed. Includes the new `tests/seo.spec.ts` (11 tests). |
+| Playwright (chromium + mobile projects) | ✅ **465 passed**, 0 failed. Includes the new `tests/seo.spec.ts` (11 tests) and `tests/analytics.spec.ts` (4 tests). |
 | Local crawl of production build | ✅ 10/10 pages: self canonical, one H1, title ≤ 65, description 70–165, `og:image`, server-rendered JSON-LD, no heading jumps |
 | `www` host on local build | ✅ 308 → `https://cmgpaintinganddesign.com/about` |
 | JSON-LD types in HTML | HousePainter, WebSite, WebPage, Service ×4, BreadcrumbList ×4, AboutPage, ContactPage |
@@ -142,7 +142,7 @@ Lab results from the local build are not directly comparable to the live baselin
 ## 6. Required manual configuration
 
 1. **Vercel → Domains:** set `cmgpaintinganddesign.com` as primary and `www` to redirect to it. This doubles up the code redirect, which then becomes a fallback. Don't set it the other way round (apex → www), or it will loop with the code redirect.
-2. **Google Analytics 4:** create a GA4 property and add `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel (Production + Preview), then redeploy. In GA4, mark `generate_lead` and `click_phone` as key events.
+2. **Google Analytics 4:** ✅ `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-CLJBR7VW63` is set in Vercel (Production + Preview), done 2026-12-10. Don't also install GTM container GTM-KLXHKGNC (double counting). In GA4, mark `generate_lead` and `click_phone` as key events.
 3. **Google Search Console:** verify the domain property (DNS TXT), submit `https://cmgpaintinganddesign.com/sitemap.xml`, and request indexing for the homepage and service pages after deploy.
 4. **Bing Webmaster Tools:** import from Search Console.
 5. **Google Business Profile:** confirm the name "CMG Painting and Design", phone (973) 462-7310, website `https://cmgpaintinganddesign.com` (apex, no www), and service-area business with no street address shown. Categories: Painter (primary), Pressure washing service, Carpenter. Add the same counties as the site.

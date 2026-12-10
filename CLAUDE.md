@@ -99,7 +99,7 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 
 - All env vars are documented in `.env.local.example`.
 - Public vars use the `NEXT_PUBLIC_` prefix.
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (optional) turns on GA4 plus the `generate_lead`, `click_phone` and `click_email` events (`lib/analytics.ts`, `components/analytics/ContactClickTracker.tsx`). Without it, no analytics script loads.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (set in Vercel to `G-CLJBR7VW63`; see `docs/ANALYTICS.md`) turns on GA4 plus the `generate_lead`, `click_phone`, `click_email` and `cta_click` events. GA is loaded only by `components/analytics/GoogleAnalytics.tsx`: never add the raw gtag snippet or the GTM container as well (double counting), and never pass personal data to `trackEvent`. Event code lives in `lib/analytics.ts` and `components/analytics/ContactClickTracker.tsx`. Without the variable, no analytics script loads.
 - Never commit `.env.local` or any file with real credentials.
 - The site must function (with degraded features) when optional env vars are missing.
 
