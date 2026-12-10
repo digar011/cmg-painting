@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (2026-12-10)
+- **Sanity Studio route at `/studio`** (`app/studio/[[...tool]]/`). **Why:** `sanity.config.ts` pointed at `/studio`, but the route never existed, so the CMS returned 404. **Outcome:** the Studio mounts (verified with a test project ID: it reaches Sanity's API). With no project configured it shows a clear "CMS not configured" page. The route is `noindex` and sends no analytics. New `tests/studio.spec.ts` (4 tests). A Sanity project still has to be created (see CLAUDE.md).
+
+### Fixed (analytics, 2026-12-10)
+- **Click events no longer send a `page_path` parameter.** gtag treats it as reserved and dropped it, and GA already records the page (`page_location`) on every hit. Verified on the live site with all hits intercepted: `page_view`, `click_phone`, `click_email`, `cta_click` and `generate_lead` all reach GA, with no personal data in any hit.
+- **`tests/analytics.spec.ts` now passes on builds with a measurement ID too.** It reads events from GA's `dataLayer` as well as the test stub, and blocks real GA hits in every test.
+
 ### Security (dependency upgrade, 2026-12-10)
 - **Upgraded the framework and CMS majors to clear all critical and high advisories** (owner-approved). **Why:** `npm audit --omit=dev` reported 4 critical and 28 high advisories, led by `next@14.2.16`, Sanity 3 CLI tooling (`decompress`, `adm-zip`, `zod`, `@sanity/cli`, `@sanity/codegen`), `cross-spawn`, `tar` and `nodemailer`. **Outcome:** `npm audit --omit=dev` went from 57 (4 critical, 28 high, 24 moderate, 1 low) to **18 moderate, 0 high, 0 critical**; full `npm audit` from 66 (4 critical, 31 high) to 18 moderate. The 18 moderates (`minimatch`, `css-what` and the `@oclif/*` / `@sanity/cli*` packages that depend on them) sit only in the Sanity CLI, which the site never runs; their fixes need majors the upstream packages don't accept yet.
   - Versions (all pinned exactly now): `next` 14.2.16 → 16.5.1, `react`/`react-dom` 18.3.1 → 19.3.1, `sanity` 3.99.0 → 7.0.0, `next-sanity` 9.12.3 → 13.5.2, `@sanity/client` 6.29.1 → 8.18.0, `@sanity/image-url` 1.2.0 → 2.2.0, `nodemailer` 6.10.1 → 10.6.6, `styled-components` 6.3.8 (transitive) → 6.7.0 (declared: required peer of Sanity 7 / next-sanity 13). Dev: `eslint` 8.57.1 → 9.39.5, `eslint-config-next` 14.2.16 → 16.5.1, `@types/react` 18 → 19.3.3, `@types/react-dom` 18 → 19.3.0, `@types/nodemailer` 6.4.22 → 8.0.2, `postcss` 8.5.6 → 8.5.34; `@playwright/test` 1.58.1, `typescript` 5.9.3, `tailwindcss` 3.4.19, `autoprefixer` 10.4.24, `@types/node` 20.19.30 unchanged but pinned.

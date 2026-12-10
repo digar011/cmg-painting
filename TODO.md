@@ -26,7 +26,8 @@
 ### From the 2026-12 SEO audit (see SEO-AUDIT.md)
 
 - [x] **Critical:** upgrade `next` (14.2.16 has a published advisory) and the other packages flagged by `npm audit` — done 2026-12-10 (approved by the owner). Next 14.2.16 → 16.5.1, React 18 → 19.3.1, Sanity 3.99 → 7.0.0, next-sanity 9 → 13.5.2, nodemailer 6 → 10.6.6, ESLint 8 → 9 (flat config). `npm audit --omit=dev`: 4 critical / 28 high → 0 critical / 0 high (18 moderate left, all inside the Sanity CLI tooling). Build, lint, typecheck and 465/465 Playwright runs pass.
-- [ ] Add the embedded Sanity Studio route (`app/studio/[[...tool]]/page.tsx`): `sanity.config.ts` points at `/studio`, but the route was never in the repo, so `/studio` 404s.
+- [x] Embedded Sanity Studio route at `/studio` — 2026-12-10 (shows "CMS not configured" until a Sanity project ID is set).
+- [ ] Create the CMG Sanity project (needs `npx sanity login`), add CORS origins, set the Sanity env vars in Vercel, invite the owner. See CLAUDE.md → Sanity CMS.
 - [ ] Replace the deprecated `next/image` `priority` prop (Next 16) in `Logo`, `Hero` and `PageHero` with `preload` / `loading="eager"` + `fetchPriority="high"`, then re-check LCP.
 - [ ] `tests/analytics.spec.ts`: the click/lead event tests stub `window.gtag`, which the real GA init replaces when the build has a GA ID, so those 2 tests (x2 projects) only pass on builds without the ID. Make the stub survive (or read `dataLayer`).
 - [x] Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel (Production + Preview) — done 2026-12-10.

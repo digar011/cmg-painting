@@ -21,7 +21,13 @@ async function stubGtag(page: Page) {
     });
   });
 }
-const calls = (page: Page) => page.evaluate(() => (window as unknown as { __calls: unknown[][] }).__calls);
+// Events reach either the stub (build without an ID) or, when a measurement ID is built in,
+// the real dataLayer: the GA init replaces window.gtag. Read both so the tests hold in either build.
+const calls = (page: Page) =>
+  page.evaluate(() => {
+    const w = window as unknown as { __calls?: unknown[][]; dataLayer?: ArrayLike<unknown>[] };
+    return [...(w.__calls ?? []), ...(w.dataLayer ?? []).map((entry) => Array.from(entry))];
+  });
 const events = async (page: Page, name: string) =>
   (await calls(page)).filter((c: Call) => c[0] === 'event' && c[1] === name);
 const clickFirst = (page: Page, selector: string) =>
@@ -32,6 +38,11 @@ const clickFirst = (page: Page, selector: string) =>
   }, selector);
 
 test.describe('Analytics (GA4)', () => {
+  // Never let a test send a real hit to Google Analytics, whatever the build.
+  test.beforeEach(async ({ page }) => {
+    await page.route(/google-analytics\.com\/g\/collect/, (route) => route.fulfill({ status: 204 }));
+  });
+
   test('Google tag loads only with NEXT_PUBLIC_GA_MEASUREMENT_ID, once, and configures', async ({ page, request }) => {
     const html = await (await request.get('/')).text();
     if (html.includes('googletagmanager.com/gtag/js')) {
@@ -68,7 +79,8 @@ test.describe('Analytics (GA4)', () => {
     expect(await events(page, 'click_email')).toHaveLength(1);
     const cta = await events(page, 'cta_click');
     expect(cta).toHaveLength(1);
-    expect(cta[0][2]).toMatchObject({ page_path: '/privacy' });
+    // The page is recorded by GA itself (page_location); the event names the CTA.
+    expect(cta[0][2]).toHaveProperty('cta_id');
 
     const sent = JSON.stringify(await calls(page));
     expect(sent).not.toMatch(/@|\d{3}\D?\d{3}\D?\d{4}/); // no email or phone number in any payload

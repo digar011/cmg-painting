@@ -89,7 +89,8 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 
 ## Sanity CMS
 
-- `sanity.config.ts` sets `basePath: '/studio'`, but there is **no `app/studio` route in the repo** (there never was one in git), so `/studio` currently 404s. Adding the embedded Studio (`next-sanity/studio` `NextStudio` in `app/studio/[[...tool]]/page.tsx`) is a separate task.
+- Sanity Studio is embedded at `/studio` (`app/studio/[[...tool]]/`: static page shell, `StudioClient.tsx` renders `NextStudio`, layout is `noindex`, `viewport` from `next-sanity/studio`). Without `NEXT_PUBLIC_SANITY_PROJECT_ID` it shows a "CMS not configured" page (`data-testid="studio-not-configured"`) instead of a broken Studio. The layout must not render its own `<html>`/`<body>` (the root layout already does). GA doesn't run on `/studio`. Tests: `tests/studio.spec.ts`.
+- **A Sanity project is required to use the Studio.** None existed as of 2026-12-10. Setup: create the project and `production` dataset; add CORS origins `https://cmgpaintinganddesign.com` and `http://localhost:3000` (with credentials); set `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` and `NEXT_PUBLIC_SANITY_API_VERSION` in Vercel; redeploy; invite the owner at sanity.io/manage.
 - Project schema is in `sanity/schemas/project.ts`.
 - GROQ queries are in `sanity/lib/queries.ts`.
 - The gallery shows the 20 real projects from `lib/projects.ts` unless Sanity is configured in production and returns documents (Sanity is not configured on the live site yet).
