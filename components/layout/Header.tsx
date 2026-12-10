@@ -23,11 +23,14 @@ export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const megaRef = useRef<HTMLLIElement>(null);
 
-  // Close menus on route change.
-  useEffect(() => {
+  // Close menus on route change. Adjusting state during render (instead of in an effect)
+  // is React's recommended pattern and avoids an extra cascading render.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setMenuOpen(false);
     setMegaOpen(false);
-  }, [pathname]);
+  }
 
   // Lock page scroll under the full-screen mobile menu; Escape closes either menu.
   useEffect(() => {

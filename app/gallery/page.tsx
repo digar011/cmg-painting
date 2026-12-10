@@ -1,18 +1,20 @@
 import { PROJECTS } from '@/lib/projects';
-import { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { projectsQuery } from '@/sanity/lib/queries';
+import JsonLd from '@/components/seo/JsonLd';
 import GalleryClient from './GalleryClient';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
-const pageTitle = 'Project Gallery | CMG Painting and Design';
+const pageTitle = 'Painting Project Gallery';
 const pageDescription =
-  'Browse our portfolio of completed painting projects across Morris, Essex, Union, and Sussex counties. Interior painting, exterior painting, powerwashing, and carpentry.';
+  'Photos of completed CMG painting projects in Morris, Essex, Union and Sussex counties, NJ: interior and exterior painting, power washing and carpentry.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-};
+  path: '/gallery',
+});
 
 export const revalidate = 60;
 
@@ -74,12 +76,7 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <Script
-        id="schema-gallery"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
-      />
+      <JsonLd data={gallerySchema} />
       <GalleryClient projects={formattedProjects} />
     </>
   );

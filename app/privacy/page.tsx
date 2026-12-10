@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -7,14 +8,13 @@ import { SITE_CONFIG } from '@/lib/constants';
 const pageTitle = 'Privacy Policy';
 const pageDescription =
   'How CMG Painting and Design collects, uses and protects the information you share through our website, phone, email and ads.';
-const updated = 'September 24, 2026';
+const updated = 'December 10, 2026';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: '/privacy' },
-  robots: { index: true, follow: true },
-};
+  path: '/privacy',
+});
 
 const sections: { heading: string; body: React.ReactNode }[] = [
   {
@@ -44,6 +44,16 @@ const sections: { heading: string; body: React.ReactNode }[] = [
         <li>
           <strong>Basic technical data:</strong> our hosting provider keeps standard server logs (such as IP
           address and browser type) for security and reliability.
+        </li>
+        <li>
+          <strong>Website analytics:</strong> we use Google Analytics to count visits and see which pages
+          and buttons people use (for example, how many estimate requests or phone-number taps a page
+          gets). Google sets its own cookies to do this. We do not send Google your name, email, phone
+          number or anything you write in a form. You can opt out with Google&rsquo;s browser add-on at{' '}
+          <a className="underline" href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">
+            tools.google.com/dlpage/gaoptout
+          </a>
+          .
         </li>
       </ul>
     ),

@@ -4,8 +4,8 @@
 
 - **Name**: CMG Painting and Design Website
 - **Type**: Marketing / lead-generation website for a painting services company
-- **Stack**: Next.js 14 (App Router) + TypeScript + Tailwind CSS + Sanity CMS + Playwright
-- **Node.js**: 18.x minimum
+- **Stack**: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS 3 + Sanity 7 (`next-sanity` 13) + Playwright
+- **Node.js**: 22.22+ or 24.15+ (Next 16 needs 20.9+; Sanity 7 and its tooling need these). Dependency versions are pinned exactly in `package.json`.
 - **Package Manager**: npm
 
 ## Commands
@@ -14,8 +14,8 @@
 npm run dev          # Start development server (localhost:3000)
 npm run build        # Production build
 npm run start        # Serve production build
-npm run lint         # ESLint (next/core-web-vitals)
-npm test             # Playwright tests (207 tests x chromium + mobile = 414 runs)
+npm run lint         # ESLint 9 CLI, flat config eslint.config.mjs (eslint-config-next core-web-vitals); `next lint` no longer exists in Next 16
+npm test             # Playwright tests (236 tests x chromium + mobile = 472 runs; GA-only checks skip without a GA ID)
 npx tsc --noEmit     # Typecheck
 npm run test:headed  # Playwright in visible browser
 npm run test:ui      # Playwright UI mode
@@ -72,7 +72,9 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 ## SEO Requirements
 
 - Every page must export a `metadata` object with `title` and `description`.
-- Every page must include Schema.org JSON-LD via `<Script>` tag.
+- Every page must include Schema.org JSON-LD via the server component `components/seo/JsonLd.tsx` (`<JsonLd data={...} />`). Do **not** use `next/script` for JSON-LD: `afterInteractive` injects it after hydration, so it is missing from the HTML that non-rendering crawlers and AI answer engines read (changed in the 2026-12 SEO audit).
+- Build page metadata with `pageMeta({ title, description, path })` from `lib/seo.ts`: it sets the self canonical and full Open Graph/Twitter tags. Titles exclude the brand (the layout template adds it) and stay at or under 65 characters with the brand.
+- `www.cmgpaintinganddesign.com` 308-redirects to the apex (`next.config.js`). Keep the apex as the canonical host everywhere.
 - The root layout provides the `metadataBase`, default title template, OpenGraph, and Twitter Card config.
 - New pages must be added to `app/sitemap.ts`.
 
@@ -87,7 +89,7 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 
 ## Sanity CMS
 
-- Sanity Studio is embedded at `/studio`.
+- `sanity.config.ts` sets `basePath: '/studio'`, but there is **no `app/studio` route in the repo** (there never was one in git), so `/studio` currently 404s. Adding the embedded Studio (`next-sanity/studio` `NextStudio` in `app/studio/[[...tool]]/page.tsx`) is a separate task.
 - Project schema is in `sanity/schemas/project.ts`.
 - GROQ queries are in `sanity/lib/queries.ts`.
 - The gallery shows the 20 real projects from `lib/projects.ts` unless Sanity is configured in production and returns documents (Sanity is not configured on the live site yet).
@@ -97,6 +99,7 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 
 - All env vars are documented in `.env.local.example`.
 - Public vars use the `NEXT_PUBLIC_` prefix.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (set in Vercel to `G-CLJBR7VW63`; see `docs/ANALYTICS.md`) turns on GA4 plus the `generate_lead`, `click_phone`, `click_email` and `cta_click` events. GA is loaded only by `components/analytics/GoogleAnalytics.tsx`: never add the raw gtag snippet or the GTM container as well (double counting), and never pass personal data to `trackEvent`. Event code lives in `lib/analytics.ts` and `components/analytics/ContactClickTracker.tsx`. Without the variable, no analytics script loads.
 - Never commit `.env.local` or any file with real credentials.
 - The site must function (with degraded features) when optional env vars are missing.
 

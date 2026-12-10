@@ -1,23 +1,25 @@
 import Image from 'next/image';
-import { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { SERVICES } from '@/lib/constants';
 import { SERVICE_IMAGES } from '@/lib/projects';
 import PageHero from '@/components/sections/PageHero';
+import JsonLd from '@/components/seo/JsonLd';
 import CTA from '@/components/sections/CTA';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
-const pageTitle = 'Our Services | CMG Painting and Design';
+const pageTitle = 'Painting Services in Northern NJ';
 const pageDescription =
-  'Professional painting and design services including interior painting, exterior painting, powerwashing, and light carpentry. Serving Morris, Essex, Union, and Sussex counties, NJ.';
+  'Interior and exterior painting, power washing and light carpentry for homes and businesses in Morris, Essex, Union and Sussex counties, NJ.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-};
+  path: '/services',
+});
 
 const serviceDetails = [
   {
@@ -65,12 +67,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <Script
-        id="schema-services"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
-      />
+      <JsonLd data={servicesSchema} />
       <Header />
       <main id="main">
         {/* Hero Section */}

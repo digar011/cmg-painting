@@ -1,23 +1,25 @@
 import Image from 'next/image';
 import { SERVICE_IMAGES } from '@/lib/projects';
-import { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from 'next';
+import { breadcrumbSchema, pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHero from '@/components/sections/PageHero';
 import { PRIMARY_ACTION } from '@/lib/copy';
+import JsonLd from '@/components/seo/JsonLd';
 import CTA from '@/components/sections/CTA';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
-const pageTitle = 'Powerwashing Services | CMG Painting and Design';
+const pageTitle = 'Power Washing Services in Northern NJ';
 const pageDescription =
   'Professional powerwashing services in Northern New Jersey. Decks, driveways, siding, patios, and more. Serving Morris, Essex, Union, and Sussex counties.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-};
+  path: '/services/powerwashing',
+});
 
 const features = [
   {
@@ -56,16 +58,21 @@ export default function PowerwashingPage() {
     provider: {
       "@id": `${siteUrl}#localbusiness`,
     },
-    areaServed: ["Morris County", "Essex County", "Union County", "Sussex County"],
+    areaServed: ["Morris County", "Essex County", "Union County", "Sussex County"].map((name) => ({
+      "@type": "AdministrativeArea",
+      name: `${name}, NJ`,
+    })),
+    serviceType: "Powerwashing",
   };
 
   return (
     <>
-      <Script
-        id="schema-powerwashing"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      <JsonLd data={serviceSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Services", path: "/services" },
+          { name: "Powerwashing", path: "/services/powerwashing" },
+        ])}
       />
       <Header />
       <main id="main">

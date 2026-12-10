@@ -87,7 +87,7 @@ Rewritten with fact-checked content from CMG's own proposals and records (PR #4)
 ### Sanity Studio (`/studio`)
 
 - Embedded Sanity CMS for managing gallery projects.
-- Accessible at `/studio` on the deployed site.
+- Planned at `/studio` (`sanity.config.ts` `basePath`), but the `app/studio` route is not in the repo yet, so `/studio` returns 404 today (found during the 2026-12-10 dependency upgrade).
 - Project content type with title, slug, category, location, description, images, featured flag, completion date, and display order.
 
 ---

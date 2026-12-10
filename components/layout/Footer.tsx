@@ -80,7 +80,7 @@ export default function Footer() {
           <p data-testid="footer-credit">
             Website built by{' '}
             <a
-              href="https://www.codexium.ai"
+              href="https://codexium.ai"
               target="_blank"
               rel="noopener"
               className="link-draw inline-flex min-h-[44px] items-center font-medium text-cmg-ink lg:min-h-0"

@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import BackToTop from "@/components/ui/BackToTop";
+import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from "@/lib/constants";
+import ContactClickTracker from '@/components/analytics/ContactClickTracker';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 
 const display = Red_Hat_Display({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
 const text = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-text", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
+// GA4 loads only when a Measurement ID is configured (see .env.example).
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -134,20 +137,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body className="font-sans">
-        <Script
-          id="schema-local-business"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <Script
-          id="schema-website"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
+        <JsonLd data={localBusinessSchema} />
+        <JsonLd data={websiteSchema} />
         {children}
         <BackToTop />
+        <ContactClickTracker />
+        <GoogleAnalytics />
       </body>
     </html>
   );

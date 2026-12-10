@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Button from '@/components/ui/Button';
 import { PRIMARY_ACTION } from '@/lib/copy';
+import { trackEvent } from '@/lib/analytics';
 
 const serviceOptions = [
   'Interior Painting',
@@ -87,6 +88,8 @@ export default function ContactForm() {
         throw new Error(result.errors?.[0] || 'Failed to submit form');
       }
 
+      // GA4 recommended lead event. No form contents are sent.
+      trackEvent('generate_lead', { form_id: 'contact' });
       setIsSubmitted(true);
     } catch (error) {
       setErrors({
@@ -114,7 +117,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form" noValidate>
+    <form method="post" onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form" noValidate>
       {/* General error message */}
       {errors.general && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3" data-testid="form-error">

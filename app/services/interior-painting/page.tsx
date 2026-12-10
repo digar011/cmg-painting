@@ -1,23 +1,25 @@
 import Image from 'next/image';
 import { SERVICE_IMAGES } from '@/lib/projects';
-import { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from 'next';
+import { breadcrumbSchema, pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHero from '@/components/sections/PageHero';
 import { PRIMARY_ACTION } from '@/lib/copy';
+import JsonLd from '@/components/seo/JsonLd';
 import CTA from '@/components/sections/CTA';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
-const pageTitle = 'Interior Painting Services | CMG Painting and Design';
+const pageTitle = 'Interior Painting in Morris County, NJ';
 const pageDescription =
   'Professional interior painting services in Northern New Jersey. Walls, ceilings, trim, cabinets, and more. Serving Morris, Essex, Union, and Sussex counties.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-};
+  path: '/services/interior-painting',
+});
 
 const features = [
   {
@@ -56,16 +58,21 @@ export default function InteriorPaintingPage() {
     provider: {
       "@id": `${siteUrl}#localbusiness`,
     },
-    areaServed: ["Morris County", "Essex County", "Union County", "Sussex County"],
+    areaServed: ["Morris County", "Essex County", "Union County", "Sussex County"].map((name) => ({
+      "@type": "AdministrativeArea",
+      name: `${name}, NJ`,
+    })),
+    serviceType: "Interior Painting",
   };
 
   return (
     <>
-      <Script
-        id="schema-interior-painting"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      <JsonLd data={serviceSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Services", path: "/services" },
+          { name: "Interior Painting", path: "/services/interior-painting" },
+        ])}
       />
       <Header />
       <main id="main">

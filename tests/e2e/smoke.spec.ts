@@ -30,7 +30,7 @@ test.describe('Smoke Tests', () => {
 
     test('powerwashing page loads successfully', async ({ page }) => {
       await page.goto('/services/powerwashing');
-      await expect(page).toHaveTitle(/Powerwashing/);
+      await expect(page).toHaveTitle(/Power ?washing/i);
       await expect(page.getByTestId('site-header')).toBeVisible();
     });
 
