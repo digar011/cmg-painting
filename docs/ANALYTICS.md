@@ -30,9 +30,9 @@ It's read at **build time** (`NEXT_PUBLIC_`). After changing it in Vercel, redep
 |---|---|---|
 | `page_view` | First load (gtag `config`) and every client-side navigation (GA4 Enhanced Measurement, history changes) | Standard GA fields |
 | `generate_lead` | Contact form submitted **and** the server confirmed it (2xx + `success`) | `form_id: "contact"` |
-| `click_phone` | Any `tel:` link | `page_path` |
-| `click_email` | Any `mailto:` link | `page_path` |
-| `cta_click` | Any link to `/contact` (the primary "request an estimate/quote" action) | `page_path`, `cta_id` (the link's `data-testid`, or `contact_link`), `cta_text` (button label) |
+| `click_phone` | Any `tel:` link | (none; GA records the page as `page_location` on every hit) |
+| `click_email` | Any `mailto:` link | (none) |
+| `cta_click` | Any link to `/contact` (the primary "request an estimate/quote" action) | `cta_id` (the link's `data-testid`, or `contact_link`), `cta_text` (button label) |
 
 Appointment booking: the site has no booking or scheduling tool (no Calendly or similar). Walkthroughs are requested through the contact form, so `generate_lead` is the booking conversion. If a booking tool is added, send `book_appointment` from its confirmation callback.
 
