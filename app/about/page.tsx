@@ -1,31 +1,27 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Image from 'next/image';
-import Script from 'next/script';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { SITE_CONFIG, SERVICE_TOWNS } from '@/lib/constants';
 import { PROJECTS, type Project } from '@/lib/projects';
 import PageHero from '@/components/sections/PageHero';
+import JsonLd from '@/components/seo/JsonLd';
 import CTA from '@/components/sections/CTA';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
 // The root layout template appends " | CMG Painting and Design".
-const pageTitle = 'About Us — Randolph, NJ Painting Company';
+const pageTitle = 'About Our Randolph, NJ Painting Company';
 const fullTitle = `${pageTitle} | ${SITE_CONFIG.name}`;
 const pageDescription =
   'Locally owned painting company in Randolph, NJ. Over a decade of interior, exterior and commercial painting across Morris, Essex, Union and Sussex counties.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: '/about' },
-  openGraph: {
-    title: fullTitle,
-    description: pageDescription,
-    url: '/about',
-  },
-};
+  path: '/about',
+});
 
 const stats = [
   { number: '10+', label: 'Years in Business' },
@@ -141,12 +137,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <Script
-        id="schema-about"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
-      />
+      <JsonLd data={aboutSchema} />
       <Header />
       <main id="main">
         {/* Hero Section */}

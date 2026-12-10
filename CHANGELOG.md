@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed (SEO audit, 2026-12-10; full report in `SEO-AUDIT.md`)
+- **One canonical host.** `www.cmgpaintinganddesign.com` now 308-redirects to the apex. **Why:** both hosts served every page with a 200, so search engines saw two copies of the site. **Outcome:** verified on a local production build.
+- **Canonical tags and complete share tags on every page** (new `lib/seo.ts` `pageMeta()`). **Why:** 8 of 10 pages had no canonical, `og:url` pointed every page at the homepage, and About had no share image. **Outcome:** each page has a self canonical, its own `og:url` and the 1200×630 image.
+- **JSON-LD is now in the HTML.** A new server component `components/seo/JsonLd.tsx` replaces 10 `next/script` blocks. **Why:** `afterInteractive` injected the structured data only after hydration, so crawlers that don't run JavaScript never saw it. **Outcome:** HousePainter, Service, BreadcrumbList (new, on service pages) and page schemas are in the static HTML.
+- **Titles and descriptions.** **Why:** six titles repeated the brand, and the homepage title was 102 characters. **Outcome:** every title is 50–65 characters and leads with the search phrase; descriptions are 140–160 characters.
+- **Image optimizer restricted to `cdn.sanity.io`.** **Why:** `hostname: '**'` made `/_next/image` an open proxy for any image on the internet.
+- **Heading order** on gallery and contact (hidden H2 section headings), sitemap `lastModified` removed, and the footer credit now links straight to `codexium.ai`.
+
+### Added
+- **Conversion tracking, off by default.** GA4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. It then sends `generate_lead` on a successful form submit and `click_phone` / `click_email` on contact links. No personal data is sent. **Why:** the site had no analytics, so leads could not be measured. **Outcome:** turns on as soon as the env var is added in Vercel.
+- `tests/seo.spec.ts`: 11 regression tests (canonical, one H1, server-rendered JSON-LD, title length, no doubled brand, www redirect). Full suite: 457 passed.
+
 ### Changed
 - **Footer credit.** The bottom row now reads "Website built by Codexium", linking to https://www.codexium.ai (new tab). **Why:** owner request. **Outcome:** credit on every page; bottom row stacks below 1024px.
 - **Facebook and Instagram icons in the header.** **Why:** the owner wants the profiles always visible. **Outcome:** both icons sit in the sticky top bar on every page and screen size (new `components/ui/SocialLinks.tsx`, shared with the footer). To fit phones and tablets the logo no longer shrinks, the CTA reads "Free estimate" below 1024px and "Estimate" below 380px, and the nav links are slightly tighter below 1024px.

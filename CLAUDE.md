@@ -72,7 +72,9 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 ## SEO Requirements
 
 - Every page must export a `metadata` object with `title` and `description`.
-- Every page must include Schema.org JSON-LD via `<Script>` tag.
+- Every page must include Schema.org JSON-LD via the server component `components/seo/JsonLd.tsx` (`<JsonLd data={...} />`). Do **not** use `next/script` for JSON-LD: `afterInteractive` injects it after hydration, so it is missing from the HTML that non-rendering crawlers and AI answer engines read (changed in the 2026-12 SEO audit).
+- Build page metadata with `pageMeta({ title, description, path })` from `lib/seo.ts`: it sets the self canonical and full Open Graph/Twitter tags. Titles exclude the brand (the layout template adds it) and stay at or under 65 characters with the brand.
+- `www.cmgpaintinganddesign.com` 308-redirects to the apex (`next.config.js`). Keep the apex as the canonical host everywhere.
 - The root layout provides the `metadataBase`, default title template, OpenGraph, and Twitter Card config.
 - New pages must be added to `app/sitemap.ts`.
 
@@ -97,6 +99,7 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 
 - All env vars are documented in `.env.local.example`.
 - Public vars use the `NEXT_PUBLIC_` prefix.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (optional) turns on GA4 plus the `generate_lead`, `click_phone` and `click_email` events (`lib/analytics.ts`, `components/analytics/ContactClickTracker.tsx`). Without it, no analytics script loads.
 - Never commit `.env.local` or any file with real credentials.
 - The site must function (with degraded features) when optional env vars are missing.
 

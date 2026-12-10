@@ -1,5 +1,5 @@
-import { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/sections/Hero';
@@ -8,16 +8,22 @@ import WhyCMG from '@/components/sections/WhyCMG';
 import CTA from '@/components/sections/CTA';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import RecentWork from '@/components/sections/RecentWork';
+import JsonLd from '@/components/seo/JsonLd';
 import ServiceArea from '@/components/sections/ServiceArea';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
-const pageTitle = 'CMG Painting and Design | Professional Painting Services in Morris, Essex, Union & Sussex Counties, NJ';
+const pageTitle = 'Morris County NJ House Painters | CMG Painting and Design';
 const pageDescription =
-  'Professional painting and design services in Northern New Jersey. Interior painting, exterior painting, powerwashing, and light carpentry across Morris, Essex, Union, and Sussex counties.';
+  'Locally owned painting company in Randolph, NJ. Interior and exterior painting, power washing and light carpentry across Morris, Essex, Union and Sussex counties.';
 
 export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
+  ...pageMeta({ title: pageTitle, description: pageDescription, path: '/' }),
+  // The root page is not wrapped by the layout's title template, so the full title is used as-is.
+  title: { absolute: pageTitle },
+  openGraph: {
+    ...pageMeta({ title: pageTitle, description: pageDescription, path: '/' }).openGraph,
+    title: pageTitle,
+  },
 };
 
 export default function Home() {
@@ -38,12 +44,7 @@ export default function Home() {
 
   return (
     <>
-      <Script
-        id="schema-homepage"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
-      />
+      <JsonLd data={homeSchema} />
       <Header />
       <main id="main">
         <Hero />

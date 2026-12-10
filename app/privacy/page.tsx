@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -9,12 +10,11 @@ const pageDescription =
   'How CMG Painting and Design collects, uses and protects the information you share through our website, phone, email and ads.';
 const updated = 'September 24, 2026';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: '/privacy' },
-  robots: { index: true, follow: true },
-};
+  path: '/privacy',
+});
 
 const sections: { heading: string; body: React.ReactNode }[] = [
   {

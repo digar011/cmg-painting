@@ -23,11 +23,21 @@
 - [ ] Add cookie consent banner if analytics is implemented
 - [ ] Set up CI/CD pipeline with GitHub Actions for automated testing on PR
 
+### From the 2026-12 SEO audit (see SEO-AUDIT.md)
+
+- [ ] **Critical:** upgrade `next` (14.2.16 has a published advisory) and the other packages flagged by `npm audit`. Needs approval (major versions).
+- [ ] Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel; mark `generate_lead` and `click_phone` as key events in GA4.
+- [ ] Vercel Domains: apex primary, `www` redirects to apex. Verify Search Console + Bing and submit the sitemap.
+- [ ] Expand the 4 service pages to 600–900 words with owner-supplied details and a visible FAQ.
+- [ ] Owner to confirm whether cabinet painting, drywall repair and commercial painting are separate services; add pages only for confirmed ones.
+
 ## In Progress
 
 (No tasks currently in progress.)
 
 ## Completed
+
+- [x] SEO / performance / production-readiness audit — completed 2026-12-10. One canonical host (www → apex), canonicals and share tags on every page, server-rendered JSON-LD with breadcrumbs, rewritten titles and descriptions, image proxy locked down, and GA4 lead/click tracking (off until a Measurement ID is set). 457 tests pass. Open items are in `SEO-AUDIT.md` §5–§6 and below.
 
 - [x] "Website built by Codexium" credit in the footer — completed 2026-11-30
 

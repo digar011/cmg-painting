@@ -1,20 +1,22 @@
-import { Metadata } from 'next';
-import Script from 'next/script';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ContactForm from '@/components/forms/ContactForm';
 import { SITE_CONFIG } from '@/lib/constants';
+import JsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/sections/PageHero';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
-const pageTitle = 'Contact Us | CMG Painting and Design';
+const pageTitle = 'Contact Us for a Free Consultation';
 const pageDescription =
   'Get in touch with CMG Painting and Design for a free consultation. Serving Morris, Essex, Union, and Sussex counties, NJ with professional painting services.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: pageTitle,
   description: pageDescription,
-};
+  path: '/contact',
+});
 
 const contactInfo = [
   {
@@ -90,12 +92,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <Script
-        id="schema-contact"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
-      />
+      <JsonLd data={contactSchema} />
       <Header />
       <main id="main">
         {/* Hero Section */}
@@ -106,8 +103,9 @@ export default function ContactPage() {
         />
 
         {/* Contact Info Cards */}
-        <section className="py-16 bg-cmg-off-white" data-testid="contact-info">
+        <section className="py-16 bg-cmg-off-white" data-testid="contact-info" aria-labelledby="contact-info-heading">
           <div className="wrap">
+            <h2 id="contact-info-heading" className="sr-only">Ways to reach us</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {contactInfo.map((item) => (
                 <div

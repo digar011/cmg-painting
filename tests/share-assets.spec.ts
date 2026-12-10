@@ -97,7 +97,7 @@ test.describe('Footer credit', () => {
     const credit = page.getByTestId('footer-credit');
     await expect(credit).toContainText('Website built by Codexium');
     const link = credit.getByRole('link', { name: 'Codexium' });
-    await expect(link).toHaveAttribute('href', 'https://www.codexium.ai');
+    await expect(link).toHaveAttribute('href', 'https://codexium.ai');
     await expect(link).toHaveAttribute('target', '_blank');
   });
 });

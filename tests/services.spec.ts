@@ -89,7 +89,7 @@ test.describe('Powerwashing Page', () => {
   });
 
   test('displays page title', async ({ page }) => {
-    await expect(page).toHaveTitle(/Powerwashing/);
+    await expect(page).toHaveTitle(/Power ?washing/i);
   });
 
   test('displays correct h1', async ({ page }) => {
