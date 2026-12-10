@@ -1,22 +1,18 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useSyncExternalStore } from 'react';
+
+// Scroll position is external browser state: subscribe to it instead of copying it into
+// component state from an effect. The server snapshot (hidden) is also used while hydrating.
+function subscribe(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+}
+const getSnapshot = () => window.scrollY > 300;
+const getServerSnapshot = () => false;
 
 export default function BackToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  const toggleVisibility = useCallback(() => {
-    setIsVisible(window.scrollY > 300);
-  }, []);
-
-  useEffect(() => {
-    // Check initial scroll position
-    toggleVisibility();
-
-    // Use passive listener for better performance
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
-    return () => window.removeEventListener('scroll', toggleVisibility);
-  }, [toggleVisibility]);
+  const isVisible = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const scrollToTop = () => {
     window.scrollTo({

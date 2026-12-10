@@ -6,7 +6,7 @@ Professional website for CMG Painting and Design, a painting and design services
 
 ## Project Overview
 
-This is a Next.js 14 website built with TypeScript and Tailwind CSS. It features:
+This is a Next.js 16 (React 19) website built with TypeScript and Tailwind CSS. It features:
 - Modern, responsive design optimized for all devices
 - SEO-optimized pages with Schema.org markup
 - Real project photography (21 projects in `lib/projects.ts`), with optional Sanity CMS for the gallery
@@ -29,7 +29,7 @@ This is a Next.js 14 website built with TypeScript and Tailwind CSS. It features
 
 ### Prerequisites
 
-- Node.js 18.x or higher
+- Node.js 22.22+ or 24.15+
 - npm 9.x or higher
 
 ### Installation

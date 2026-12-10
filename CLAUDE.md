@@ -4,8 +4,8 @@
 
 - **Name**: CMG Painting and Design Website
 - **Type**: Marketing / lead-generation website for a painting services company
-- **Stack**: Next.js 14 (App Router) + TypeScript + Tailwind CSS + Sanity CMS + Playwright
-- **Node.js**: 18.x minimum
+- **Stack**: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS 3 + Sanity 7 (`next-sanity` 13) + Playwright
+- **Node.js**: 22.22+ or 24.15+ (Next 16 needs 20.9+; Sanity 7 and its tooling need these). Dependency versions are pinned exactly in `package.json`.
 - **Package Manager**: npm
 
 ## Commands
@@ -14,8 +14,8 @@
 npm run dev          # Start development server (localhost:3000)
 npm run build        # Production build
 npm run start        # Serve production build
-npm run lint         # ESLint (next/core-web-vitals)
-npm test             # Playwright tests (207 tests x chromium + mobile = 414 runs)
+npm run lint         # ESLint 9 CLI, flat config eslint.config.mjs (eslint-config-next core-web-vitals); `next lint` no longer exists in Next 16
+npm test             # Playwright tests (236 tests x chromium + mobile = 472 runs; GA-only checks skip without a GA ID)
 npx tsc --noEmit     # Typecheck
 npm run test:headed  # Playwright in visible browser
 npm run test:ui      # Playwright UI mode
@@ -89,7 +89,7 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 
 ## Sanity CMS
 
-- Sanity Studio is embedded at `/studio`.
+- `sanity.config.ts` sets `basePath: '/studio'`, but there is **no `app/studio` route in the repo** (there never was one in git), so `/studio` currently 404s. Adding the embedded Studio (`next-sanity/studio` `NextStudio` in `app/studio/[[...tool]]/page.tsx`) is a separate task.
 - Project schema is in `sanity/schemas/project.ts`.
 - GROQ queries are in `sanity/lib/queries.ts`.
 - The gallery shows the 20 real projects from `lib/projects.ts` unless Sanity is configured in production and returns documents (Sanity is not configured on the live site yet).

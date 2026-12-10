@@ -21,7 +21,7 @@ Welcome to the CMG Painting and Design website project. This guide will help you
 
 ## Project Overview
 
-This is a professional marketing website for **CMG Painting and Design**, a painting and design services company serving Northern New Jersey (Morris, Essex, Union, and Sussex counties). The site is built with Next.js 14 using the App Router, TypeScript, and Tailwind CSS. Gallery content is managed through Sanity CMS.
+This is a professional marketing website for **CMG Painting and Design**, a painting and design services company serving Northern New Jersey (Morris, Essex, Union, and Sussex counties). The site is built with Next.js 16 (React 19) using the App Router, TypeScript, and Tailwind CSS. Gallery content is managed through Sanity CMS.
 
 **Live site**: https://cmgpaintinganddesign.com (Vercel, deploys from `master`)
 **Business contact**: (973) 462-7310, CMGpaintinganddesign@hotmail.com
@@ -35,7 +35,7 @@ Before starting, ensure you have the following installed:
 
 | Tool | Minimum Version | Check Command |
 |------|----------------|---------------|
-| Node.js | 18.x | `node --version` |
+| Node.js | 22.22+ or 24.15+ | `node --version` |
 | npm | 9.x | `npm --version` |
 | Git | 2.x | `git --version` |
 
@@ -355,7 +355,7 @@ Update `tailwind.config.ts` under `theme.extend.colors` and the CSS variables in
 
 ### Dev Server Will Not Start
 
-- Verify Node.js 18+ is installed.
+- Verify Node.js 22.22+ (or 24.15+) is installed.
 - Delete `node_modules` and `package-lock.json`, then run `npm install`.
 - Check `.env.local` exists (copy from `.env.local.example`).
 

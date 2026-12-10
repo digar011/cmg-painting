@@ -28,7 +28,7 @@ The site was already fast and accessible: Lighthouse scored 99–100 in every ca
 
 All of these are fixed on the branch. GA4 (`G-CLJBR7VW63`) is implemented and its ID is set in Vercel. It starts collecting once this branch is deployed.
 
-**Critical item outside SEO:** `npm audit` reports a critical advisory for `next@14.2.16`, plus high/critical advisories in Sanity tooling, `nodemailer` and others. The fixes need major-version upgrades, which I didn't do without approval. See §10.
+**Critical item outside SEO (resolved 2026-12-10):** `npm audit` reported a critical advisory for `next@14.2.16`, plus high/critical advisories in Sanity tooling, `nodemailer` and others. With the owner's approval the majors were upgraded on this branch; `npm audit --omit=dev` is now 0 critical / 0 high. See §5 and §10.
 
 ---
 
@@ -131,7 +131,7 @@ Lab results from the local build are not directly comparable to the live baselin
 
 | Priority | Issue | Why not fixed | Next step |
 |---|---|---|---|
-| **Critical** | `next@14.2.16` has a published security advisory. Sanity CLI tooling, `nodemailer`, `tar` and `cross-spawn` also have high/critical advisories (`npm audit --omit=dev`: 4 critical, 28 high). | The fixes need major upgrades (Next 14 → 16, Sanity 3 → 7, nodemailer 6 → 10). Dependency changes need approval. | Approve an upgrade branch. At minimum, move to the last 14.x patch now, then plan the Next 16 move. |
+| ~~**Critical**~~ ✅ Resolved 2026-12-10 | ~~`next@14.2.16` has a published security advisory. Sanity CLI tooling, `nodemailer`, `tar` and `cross-spawn` also have high/critical advisories (`npm audit --omit=dev`: 4 critical, 28 high).~~ | Owner approved the major upgrades. | Done on this branch: Next 14.2.16 → 16.5.1, React 18 → 19.3.1, Sanity 3.99 → 7.0.0, next-sanity 9 → 13.5.2, `@sanity/client` 6 → 8.18.0, nodemailer 6 → 10.6.6, plus `npm audit fix` and scoped `overrides` for `ws`, `tar`, `js-yaml`, `smol-toml` inside the Sanity CLI. `npm audit --omit=dev` now: **0 critical, 0 high, 18 moderate** (all in Sanity CLI tooling that the site never runs). See CHANGELOG. |
 | High | Service pages are thin (195–255 words) | Real content must come from the owner (prices, products, process, warranty) and must not be invented | See §8 for the content brief per page |
 | Medium | No dedicated pages for cabinet painting, drywall repair or commercial painting | The site mentions cabinets (interior page) and commercial work (About page) but has no detail on scope. Inventing service pages would be inaccurate. | Owner confirms the scope, then add `/services/cabinet-painting`, `/services/drywall-repair` and `/services/commercial-painting` |
 | Medium | Gallery captions are short (the 20 real projects in `lib/projects.ts`; Sanity is not configured in production) | Captions must stay factual, and locations general for homeowner privacy | Add scope, surface and products used to each caption (no street-level locations) |
@@ -213,7 +213,7 @@ Avoid: purchased links, PBNs, mass directories, AI-spun city pages.
 ## 10. Prioritized roadmap
 
 **Next 30 days**
-1. **Critical:** approve and ship the dependency security upgrade (Next.js first).
+1. ~~**Critical:** approve and ship the dependency security upgrade (Next.js first).~~ Done 2026-12-10 on this branch (Next 16, React 19, Sanity 7, nodemailer 10; audit 4 critical / 28 high → 0 / 0). Ships with this PR.
 2. Merge this branch, then configure the Vercel primary domain and GA4 (§6).
 3. Verify Search Console and Bing; submit the sitemap.
 4. Clean up the Google Business Profile (§6.5) and start the review-request routine.
