@@ -28,7 +28,6 @@
 - [x] **Critical:** upgrade `next` (14.2.16 has a published advisory) and the other packages flagged by `npm audit` — done 2026-12-10 (approved by the owner). Next 14.2.16 → 16.5.1, React 18 → 19.3.1, Sanity 3.99 → 7.0.0, next-sanity 9 → 13.5.2, nodemailer 6 → 10.6.6, ESLint 8 → 9 (flat config). `npm audit --omit=dev`: 4 critical / 28 high → 0 critical / 0 high (18 moderate left, all inside the Sanity CLI tooling). Build, lint, typecheck and 465/465 Playwright runs pass.
 - [x] Embedded Sanity Studio route at `/studio` — 2026-12-10 (shows "CMS not configured" until a Sanity project ID is set).
 - [x] Sanity project `kqtaia38` connected: CORS with credentials, env vars in Vercel, production redeployed; `/studio` shows the Sanity login — 2026-12-10.
-- [ ] Invite the CMG owner as an editor at https://www.sanity.io/manage/project/kqtaia38.
 - [ ] Before publishing the first gallery project in Sanity, enter several, because the gallery then switches from the 20 built-in photos to Sanity content only.
 - [ ] Replace the deprecated `next/image` `priority` prop (Next 16) in `Logo`, `Hero` and `PageHero` with `preload` / `loading="eager"` + `fetchPriority="high"`, then re-check LCP.
 - [ ] `tests/analytics.spec.ts`: the click/lead event tests stub `window.gtag`, which the real GA init replaces when the build has a GA ID, so those 2 tests (x2 projects) only pass on builds without the ID. Make the stub survive (or read `dataLayer`).
