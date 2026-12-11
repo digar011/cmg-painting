@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (2026-12-10)
+- **Sanity CMS connected in production.** Project `kqtaia38`, dataset `production`; env vars set in Vercel (Production + Preview) and production redeployed. **Outcome:** `/studio` on the live site shows the Sanity login (verified). The gallery still shows the built-in photos until projects are published in Sanity.
+
 ### Added (2026-12-10)
 - **Sanity Studio route at `/studio`** (`app/studio/[[...tool]]/`). **Why:** `sanity.config.ts` pointed at `/studio`, but the route never existed, so the CMS returned 404. **Outcome:** the Studio mounts (verified with a test project ID: it reaches Sanity's API). With no project configured it shows a clear "CMS not configured" page. The route is `noindex` and sends no analytics. New `tests/studio.spec.ts` (4 tests). A Sanity project still has to be created (see CLAUDE.md).
 
