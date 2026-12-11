@@ -90,10 +90,11 @@ Design system from the 2026-11 redesign (warm paper ground, navy-black ink, the 
 ## Sanity CMS
 
 - Sanity Studio is embedded at `/studio` (`app/studio/[[...tool]]/`: static page shell, `StudioClient.tsx` renders `NextStudio`, layout is `noindex`, `viewport` from `next-sanity/studio`). Without `NEXT_PUBLIC_SANITY_PROJECT_ID` it shows a "CMS not configured" page (`data-testid="studio-not-configured"`) instead of a broken Studio. The layout must not render its own `<html>`/`<body>` (the root layout already does). GA doesn't run on `/studio`. Tests: `tests/studio.spec.ts`.
-- **A Sanity project is required to use the Studio.** None existed as of 2026-12-10. Setup: create the project and `production` dataset; add CORS origins `https://cmgpaintinganddesign.com` and `http://localhost:3000` (with credentials); set `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` and `NEXT_PUBLIC_SANITY_API_VERSION` in Vercel; redeploy; invite the owner at sanity.io/manage.
+- **Sanity project:** `kqtaia38` ("CMG Painting and Design"), dataset `production` (public read). CORS origins with credentials: `https://cmgpaintinganddesign.com`, `http://localhost:3000`, `http://localhost:3333`. Vercel (Production + Preview) has `NEXT_PUBLIC_SANITY_PROJECT_ID=kqtaia38`, `NEXT_PUBLIC_SANITY_DATASET=production`, `NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01` (set 2026-12-10). The live `/studio` shows the Sanity login. Editors are invited at https://www.sanity.io/manage/project/kqtaia38. Vercel preview URLs are not CORS origins, so the Studio only works on production and localhost.
+- **Gallery switch-over:** the gallery shows Sanity projects **instead of** the 20 built-in photos as soon as the dataset has at least one `project` document. Enter several real projects before publishing the first, or the gallery shrinks to that one.
 - Project schema is in `sanity/schemas/project.ts`.
 - GROQ queries are in `sanity/lib/queries.ts`.
-- The gallery shows the 20 real projects from `lib/projects.ts` unless Sanity is configured in production and returns documents (Sanity is not configured on the live site yet).
+- The gallery shows the 20 real projects from `lib/projects.ts` unless Sanity is configured in production and returns documents (Sanity is configured in production since 2026-12-10; the dataset is empty, so the built-in photos show).
 - Revalidation is set to 60 seconds on the gallery page.
 
 ## Environment Variables
