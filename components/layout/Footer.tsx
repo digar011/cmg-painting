@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Logo from '../ui/Logo';
 import { SITE_CONFIG } from '@/lib/constants';
 import SocialLinks from '../ui/SocialLinks';
+import { SERVICE_AREAS, countyHref } from '@/lib/service-area';
 
 const footerLinks = {
   services: [
@@ -16,9 +17,9 @@ const footerLinks = {
     { name: 'Contact', href: '/contact' },
     { name: 'Privacy policy', href: '/privacy' },
   ],
-  areas: SITE_CONFIG.counties.map((county) => ({
-    name: county.replace(' County', ' Co.'),
-    href: '/contact',
+  areas: SERVICE_AREAS.map((area) => ({
+    name: area.county.replace(' County', ' Co.'),
+    href: countyHref(area),
   })),
 };
 

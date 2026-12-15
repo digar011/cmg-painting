@@ -7,7 +7,6 @@
 - [ ] Collect customer reviews and add a testimonials/reviews section (real, attributable reviews only)
 - [ ] Set up Sanity CMS in production (project ID/dataset in Vercel) and load gallery content, or remove the integration
 - [ ] Owner: confirm the 2026-11-21 test quote request (subject "New quote request: Other — TEST - Codexium launch check") arrived in the contact inbox (check Junk)
-- [ ] Reconcile Contact page service-area towns with the documented `SERVICE_TOWNS` list (confirm with owner)
 - [ ] Owner: confirm insurance coverage. The "Fully Insured" claim was removed from home and footer; it can be restored once confirmed.
 - [ ] Owner: supply higher-resolution project photos (most are older phone shots). No crew/people photos for now (owner, 2026-11-21)
 - [ ] Old logo file prints 973-462-7532; confirmed business number is (973) 462-7310. Check printed materials
@@ -43,6 +42,7 @@
 
 ## Completed
 
+- [x] Curated service-area town list — completed 2026-12-15. One `SERVICE_AREAS` list (owner-approved) drives the home section (with county anchors), About, Contact, footer links and the JSON-LD `areaServed`. Replaces the two lists that had drifted apart.
 - [x] SEO / performance / production-readiness audit — completed 2026-12-10. One canonical host (www → apex), canonicals and share tags on every page, server-rendered JSON-LD with breadcrumbs, rewritten titles and descriptions, image proxy locked down, and GA4 lead/click tracking (off until a Measurement ID is set). 465 tests pass. Open items are in `SEO-AUDIT.md` §5–§6 and below.
 
 - [x] "Website built by Codexium" credit in the footer — completed 2026-11-30

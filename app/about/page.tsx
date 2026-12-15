@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import { SITE_CONFIG, SERVICE_TOWNS } from '@/lib/constants';
+import { SITE_CONFIG } from '@/lib/constants';
+import { SERVICE_AREAS } from '@/lib/service-area';
 import { PROJECTS, type Project } from '@/lib/projects';
 import PageHero from '@/components/sections/PageHero';
 import JsonLd from '@/components/seo/JsonLd';
@@ -350,11 +351,11 @@ export default function AboutPage() {
               </h2>
               <p className="text-cmg-gray max-w-2xl mx-auto">
                 From our base in {SITE_CONFIG.address.city}, we serve homeowners and businesses
-                across Northern New Jersey. Communities where we have completed projects include:
+                across Northern New Jersey. Towns we serve include:
               </p>
             </div>
-            <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              {SERVICE_TOWNS.map((group) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+              {SERVICE_AREAS.map((group) => (
                 <div key={group.county} className="text-center sm:text-left">
                   <h3 className="text-lg font-medium text-cmg-charcoal mb-2">{group.county}</h3>
                   <ul className="text-cmg-gray text-sm space-y-1">
@@ -366,7 +367,7 @@ export default function AboutPage() {
               ))}
             </div>
             <p className="text-center text-cmg-gray text-sm mt-10">
-              Don&apos;t see your town? We also serve Sussex County and take on larger commercial
+              Don&apos;t see your town? We often work nearby and take on larger commercial
               projects elsewhere in New Jersey. Just ask.
             </p>
           </div>

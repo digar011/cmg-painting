@@ -66,7 +66,7 @@ Rewritten with fact-checked content from CMG's own proposals and records (PR #4)
 - "What to Expect on Every Job": five-step process (walkthrough and written proposal, protection, preparation, two-coat Sherwin-Williams/Benjamin Moore finish, daily cleanup with labeled touch-up paint).
 - Core values grid.
 - "Real Projects by Our Crew" strip linking to the gallery.
-- Service area with documented towns per county (`SERVICE_TOWNS`).
+- Service area with curated towns per county (`SERVICE_AREAS` in `lib/service-area.ts`).
 - CTA with phone and email links. JSON-LD `AboutPage` + `BreadcrumbList`.
 
 ### Contact (`/contact`)
@@ -149,7 +149,7 @@ Gallery projects are managed through Sanity CMS. Non-gallery content (service de
 | SEO metadata | Individual `page.tsx` files | Yes |
 | Navigation links | `lib/constants.ts` + `components/layout/Header.tsx` | Yes |
 | Service area towns (Contact page) | `app/contact/page.tsx` | Yes |
-| Documented service towns (About page) | `SERVICE_TOWNS` in `lib/constants.ts` | Yes |
+| Service-area towns (all pages + JSON-LD) | `SERVICE_AREAS` in `lib/service-area.ts` | Yes |
 
 ---
 
@@ -187,14 +187,14 @@ Reusable UI components documented in `docs/COMPONENT-GUIDE.md`:
 
 ## Service Areas
 
-The Contact page lists the following towns (`app/contact/page.tsx`). The About page uses a shorter list of towns with documented completed projects (`SERVICE_TOWNS` in `lib/constants.ts`). The two lists differ and should be reconciled with the owner.
+One curated list, approved by the owner on 2026-12-15, lives in `SERVICE_AREAS` in `lib/service-area.ts`. The home "Four counties" section, the About and Contact service-area sections, the footer county links and the HousePainter JSON-LD `areaServed` all render from it. There are no separate town or county pages.
 
-| County | Towns |
-|--------|-------|
-| Morris | Morristown, Parsippany, Denville, Randolph, Madison, Chatham, Florham Park |
-| Essex | Montclair, West Orange, Livingston, Millburn, South Orange, Maplewood, Glen Ridge |
-| Union | Summit, Westfield, Cranford, Scotch Plains, New Providence, Berkeley Heights, Mountainside |
-| Sussex | Newton, Sparta, Vernon, Hopatcong, Andover, Byram, Frankford |
+| County | Towns | Home anchor |
+|--------|-------|-------------|
+| Morris | Randolph, Morristown, Madison, Chatham, Parsippany, Rockaway, Dover, Mine Hill, Denville, Florham Park, Mendham | `/#towns-morris-county` |
+| Essex | Livingston, West Orange, Montclair, Millburn, Caldwell, Verona | `/#towns-essex-county` |
+| Union | Summit, Westfield, New Providence | `/#towns-union-county` |
+| Sussex | Sparta, Hopatcong, Byram, Newton | `/#towns-sussex-county` |
 
 ---
 

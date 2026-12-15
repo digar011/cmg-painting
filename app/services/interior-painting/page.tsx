@@ -9,6 +9,7 @@ import PageHero from '@/components/sections/PageHero';
 import { PRIMARY_ACTION } from '@/lib/copy';
 import JsonLd from '@/components/seo/JsonLd';
 import CTA from '@/components/sections/CTA';
+import { buildAreaServed } from '@/lib/service-area';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
 const pageTitle = 'Interior Painting in Morris County, NJ';
@@ -58,10 +59,7 @@ export default function InteriorPaintingPage() {
     provider: {
       "@id": `${siteUrl}#localbusiness`,
     },
-    areaServed: ["Morris County", "Essex County", "Union County", "Sussex County"].map((name) => ({
-      "@type": "AdministrativeArea",
-      name: `${name}, NJ`,
-    })),
+    areaServed: buildAreaServed(),
     serviceType: "Interior Painting",
   };
 
