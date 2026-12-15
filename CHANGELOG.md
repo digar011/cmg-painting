@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (2026-12-15)
+- **One curated service-area town list.** `SERVICE_AREAS` in the new `lib/service-area.ts` replaces `SERVICE_TOWNS` (About) and the hardcoded Contact list. **Why:** the two lists differed, and the JSON-LD named counties on some pages and other towns on Contact. The owner approved a curated list of 24 towns. **Outcome:** the home "Four counties" section, About, Contact, the footer and the HousePainter JSON-LD `areaServed` (layout, Contact, service pages) all render from that list, so they can't drift. Sussex now shows its towns instead of "Ask us about your town". Each county group on the home page has an anchor (`#towns-morris-county` and so on), and the footer county links point there instead of `/contact`. `SITE_CONFIG.counties` is derived from the list. New `tests/service-area.spec.ts`.
+
 ### Changed (2026-12-10)
 - **Sanity CMS connected in production.** Project `kqtaia38`, dataset `production`; env vars set in Vercel (Production + Preview) and production redeployed. **Outcome:** `/studio` on the live site shows the Sanity login (verified). The gallery still shows the built-in photos until projects are published in Sanity.
 

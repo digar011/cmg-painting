@@ -6,6 +6,7 @@ import ContactForm from '@/components/forms/ContactForm';
 import { SITE_CONFIG } from '@/lib/constants';
 import JsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/sections/PageHero';
+import { SERVICE_AREAS, buildAreaServed } from '@/lib/service-area';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cmgpaintinganddesign.com';
 const pageTitle = 'Contact Us for a Free Consultation';
@@ -52,24 +53,6 @@ const contactInfo = [
   },
 ];
 
-const serviceAreas = [
-  {
-    county: 'Morris County',
-    towns: ['Morristown', 'Parsippany', 'Denville', 'Randolph', 'Madison', 'Chatham', 'Florham Park'],
-  },
-  {
-    county: 'Essex County',
-    towns: ['Montclair', 'West Orange', 'Livingston', 'Millburn', 'South Orange', 'Maplewood', 'Glen Ridge'],
-  },
-  {
-    county: 'Union County',
-    towns: ['Summit', 'Westfield', 'Cranford', 'Scotch Plains', 'New Providence', 'Berkeley Heights', 'Mountainside'],
-  },
-  {
-    county: 'Sussex County',
-    towns: ['Newton', 'Sparta', 'Vernon', 'Hopatcong', 'Andover', 'Byram', 'Frankford'],
-  },
-];
 
 export default function ContactPage() {
   const contactSchema = {
@@ -83,10 +66,7 @@ export default function ContactPage() {
       "@id": `${siteUrl}#localbusiness`,
       "@type": "HousePainter",
       name: "CMG Painting and Design",
-      areaServed: serviceAreas.flatMap(area => area.towns).map(town => ({
-        "@type": "City",
-        name: town
-      })),
+      areaServed: buildAreaServed(),
     },
   };
 
@@ -210,28 +190,24 @@ export default function ContactPage() {
                 Our Service Areas
               </h2>
               <p className="text-cmg-gray max-w-2xl mx-auto">
-                Proudly serving communities across Northern New Jersey with
-                professional painting and design services.
+                We paint homes and businesses across Morris, Essex, Union and
+                Sussex counties. Towns we serve include:
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {serviceAreas.map((area) => (
+              {SERVICE_AREAS.map((area) => (
                 <div
                   key={area.county}
                   className="bg-cmg-white border border-cmg-light rounded-xl p-6"
+                  data-testid={`service-area-${area.county.split(' ')[0].toLowerCase()}`}
                 >
-                  <h3 className="text-xl font-medium text-cmg-charcoal mb-4 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-cmg-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    {area.county}
+                  <h3 className="text-xl font-medium text-cmg-charcoal mb-4">
+                    {area.county}, NJ
                   </h3>
-                  <ul className="space-y-2">
+                  <ul className="space-y-1 text-cmg-gray text-sm">
                     {area.towns.map((town) => (
-                      <li key={town} className="text-cmg-gray text-sm flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cmg-taupe flex-shrink-0" />
+                      <li key={town} className="break-inside-avoid py-1">
                         {town}
                       </li>
                     ))}

@@ -4,6 +4,7 @@ import "./globals.css";
 import BackToTop from "@/components/ui/BackToTop";
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from "@/lib/constants";
+import { buildAreaServed } from "@/lib/service-area";
 import ContactClickTracker from '@/components/analytics/ContactClickTracker';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 
@@ -116,10 +117,7 @@ export default function RootLayout({
       addressRegion: SITE_CONFIG.address.state,
       addressCountry: "US",
     },
-    areaServed: SITE_CONFIG.counties.map((county) => ({
-      "@type": "AdministrativeArea",
-      name: county,
-    })),
+    areaServed: buildAreaServed(),
     sameAs: Object.values(SITE_CONFIG.social).filter(Boolean),
   };
 

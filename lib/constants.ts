@@ -1,4 +1,5 @@
 // Site-wide constants for CMG Painting and Design
+import { SERVICE_COUNTIES } from './service-area';
 
 export const SITE_CONFIG = {
   name: 'CMG Painting and Design',
@@ -11,27 +12,14 @@ export const SITE_CONFIG = {
     state: 'NJ',
     full: 'Randolph, NJ',
   },
-  counties: ['Morris County', 'Essex County', 'Union County', 'Sussex County'],
+  // Derived from SERVICE_AREAS in lib/service-area.ts (the one town list).
+  counties: SERVICE_COUNTIES,
   // Footer icons and JSON-LD `sameAs` render only the profiles that are set.
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61597002894125',
     instagram: 'https://www.instagram.com/cmgpaintinganddesign/',
   },
 } as const;
-
-/**
- * Towns where CMG has completed work, grouped by the counties listed in
- * SITE_CONFIG.counties. Sourced from past CMG proposals and invoices.
- * Sussex County is served but has no documented town list yet.
- */
-export const SERVICE_TOWNS = [
-  {
-    county: 'Morris County',
-    towns: ['Randolph', 'Morristown', 'Parsippany', 'Rockaway', 'Dover', 'Mine Hill', 'Chatham', 'Florham Park'],
-  },
-  { county: 'Essex County', towns: ['Livingston', 'West Orange'] },
-  { county: 'Union County', towns: ['Summit', 'Westfield', 'New Providence'] },
-] as const;
 
 export const NAV_LINKS = [
   { name: 'Home', href: '/' },

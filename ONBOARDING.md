@@ -166,7 +166,8 @@ cmg-painting/
 |   |-- ui/ProjectCard.tsx       # Gallery project card
 |   |-- ui/BackToTop.tsx         # Back-to-top floating button
 |
-|-- lib/constants.ts             # Site config, nav links, services, SERVICE_TOWNS
+|-- lib/constants.ts             # Site config, nav links, services
+|-- lib/service-area.ts          # SERVICE_AREAS: the one town list (UI + JSON-LD)
 |-- lib/projects.ts              # Real project photos, service images, HERO_IMAGE (AI-generated)
 |-- public/images/               # projects/ (21 WebP, EXIF stripped), services/, hero-home.webp
 |
